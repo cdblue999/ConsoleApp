@@ -71,19 +71,28 @@ foreach (char myDigit in myArray)
         Console.WriteLine(myDigit + "==> " + counter9);
     }
 
-
-
-
-
-
-
 }
 
+// Reverse the order of digits in a number
+Console.WriteLine("\n--- Reversing number ---");
+int numberToReverse = 241487010;
+Console.WriteLine($"Original number: {numberToReverse}");
 
+// Method 1: Using string manipulation
+string numberString = numberToReverse.ToString();
+char[] digits = numberString.ToCharArray();
+Array.Reverse(digits);
+string reversedString = new string(digits);
+int reversedNumber = int.Parse(reversedString);
+Console.WriteLine($"Reversed (string method): {reversedNumber}");
 
-
-
-
-
-
-
+// Method 2: Using mathematical operations
+int reversedNumberMath = 0;
+int tempNumber = numberToReverse;
+while (tempNumber > 0)
+{
+    int lastDigit = tempNumber % 10;
+    reversedNumberMath = reversedNumberMath * 10 + lastDigit;
+    tempNumber = tempNumber / 10;
+}
+Console.WriteLine($"Reversed (math method): {reversedNumberMath}");
